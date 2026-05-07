@@ -1,0 +1,137 @@
+.section {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-top: 2.35rem;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0 1.25rem 0;
+}
+
+.imageWrap {
+  position: relative;
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  perspective: 1200px;
+  transform: perspective(1200px) rotateX(30deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.dashboardContainer {
+  position: relative;
+  width: min(100%, 1280px);
+  aspect-ratio: 2542 / 1550;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(13, 18, 46, 0.95) 0%, rgba(8, 12, 34, 0.98) 100%);
+  border: 1px solid rgba(163, 223, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 30px 80px rgba(4, 8, 24, 0.48),
+    0 0 0 1px rgba(71, 116, 255, 0.08);
+  isolation: isolate;
+  will-change: transform;
+}
+
+.circleShape {
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(43, 188, 255, 0.22) 0%, rgba(77, 90, 255, 0.2) 32%, transparent 68%);
+  transform: translateX(-50%);
+  filter: blur(18px);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+  will-change: transform;
+}
+
+.heroImageAsset {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.heroImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 11, 28, 0.02) 0%, rgba(7, 11, 28, 0.1) 100%),
+    linear-gradient(90deg, rgba(13, 19, 43, 0.02) 0%, rgba(13, 19, 43, 0.08) 100%);
+  pointer-events: none;
+}
+
+.blurShape {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: 74%;
+  height: 24%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 204, 255, 0.42) 0%, rgba(56, 204, 255, 0.18) 34%, transparent 74%);
+  filter: blur(38px);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.movingLight {
+  --light-angle: -18.2179deg;
+  --light-x: 45.0003%;
+  position: absolute;
+  inset: -18% -10%;
+  background: conic-gradient(
+    from var(--light-angle) at var(--light-x) 50%,
+    transparent 107deg,
+    rgba(38, 186, 255, 0.3) 180deg,
+    transparent 251deg
+  );
+  mix-blend-mode: screen;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 960px) {
+  .section {
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+
+  .dashboardContainer {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    margin-top: 1.7rem;
+    padding: 0 0.75rem;
+  }
+
+  .imageWrap {
+    transform: perspective(1200px) rotateX(16deg);
+  }
+
+  .dashboardContainer {
+    border-radius: 18px;
+  }
+}

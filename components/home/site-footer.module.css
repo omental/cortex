@@ -1,0 +1,168 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 2rem 1.5rem 1.2rem;
+  background: #05060a;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+  gap: 3.5rem;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 2.4rem 2.2rem 0;
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logoLink {
+  display: inline-flex;
+}
+
+.logo {
+  width: min(100%, 320px);
+  height: auto;
+}
+
+.tagline {
+  margin: 0.6rem 0 0;
+  color: #a3afd3;
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  color: rgba(163, 175, 211, 0.72);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.socialLink:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.columnTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.linkList {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footerLink,
+.contactLink {
+  color: #a3afd3;
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 180ms ease;
+}
+
+.footerLink:hover,
+.contactLink:hover {
+  color: #ffffff;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wordmarkWrap {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1439px);
+  margin: 0.25rem auto 0;
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.92;
+}
+
+.copyright {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1180px);
+  margin: -0.4rem auto 0;
+  color: #a3afd3;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1rem 0;
+  }
+
+  .linksGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .linksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .wordmarkWrap {
+    margin-top: 1rem;
+  }
+
+  .copyright {
+    margin-top: 0.25rem;
+  }
+}

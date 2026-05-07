@@ -1,0 +1,53 @@
+.section {
+  scroll-margin-top: 2rem;
+  position: relative;
+  background: #030617;
+  color: #ffffff;
+  padding: 5.5rem 1.5rem 5rem;
+}
+
+.inner {
+  width: min(100%, 1220px);
+  margin: 0 auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 64px;
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.line {
+  margin: 0;
+}
+
+.word {
+  color: #494a54;
+  will-change: color;
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding: 4.25rem 1.25rem 4rem;
+  }
+
+  .copy {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 1rem 3.25rem;
+  }
+
+  .copy {
+    font-size: clamp(2rem, 8vw, 2.65rem);
+    line-height: 1.14;
+  }
+}

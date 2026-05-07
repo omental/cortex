@@ -1,0 +1,194 @@
+.shell {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.35rem 0 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brandLogo {
+  width: auto;
+  height: 2.35rem;
+}
+
+.navLinks {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0.15rem 1.8rem;
+}
+
+.navLink {
+  position: relative;
+  color: #aeb5ca;
+  text-decoration: none;
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.navLink:hover {
+  color: #ffffff;
+}
+
+.navLinkActive {
+  color: #ffffff;
+}
+
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.6rem;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #1ed7ff 0%, #2f63ff 100%);
+  box-shadow: 0 0 12px rgba(30, 215, 255, 0.75);
+}
+
+.demoButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.28rem 0.32rem 0.28rem 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 11px;
+  background: rgba(10, 16, 38, 0.82);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.buttonTextWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 1.5em;
+  overflow: hidden;
+}
+
+.buttonText,
+.buttonTextHover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  transition:
+    transform 0.68s cubic-bezier(.22, 1, .36, 1),
+    opacity 0.68s cubic-bezier(.22, 1, .36, 1);
+}
+
+.buttonText {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.buttonTextHover {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  opacity: 0.8;
+}
+
+.demoButton:hover .buttonText,
+.demoButton:focus-visible .buttonText {
+  transform: translateY(-100%);
+  opacity: 0.45;
+}
+
+.demoButton:hover .buttonTextHover,
+.demoButton:focus-visible .buttonTextHover {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.demoIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f5f7ff 0%, #dce5ff 100%);
+  color: #1f3cff;
+  transition: transform 0.68s cubic-bezier(.22, 1, .36, 1);
+}
+
+.demoButton:hover .demoIconWrap,
+.demoButton:focus-visible .demoIconWrap {
+  transform: translateX(0.25rem);
+}
+
+.arrowIcon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navLinks {
+    order: 3;
+    width: 100%;
+    gap: 1.4rem;
+    padding: 0.55rem 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 1rem 1rem 0;
+  }
+
+  .navbar {
+    gap: 1rem;
+  }
+
+  .navLinks {
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+  }
+
+  .demoButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,1381 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.5rem 5rem;
+  background:
+    linear-gradient(90deg, transparent 7.9%, rgba(255, 255, 255, 0.08) 7.95%, rgba(255, 255, 255, 0.08) 8.02%, transparent 8.07%),
+    linear-gradient(90deg, transparent 91.9%, rgba(255, 255, 255, 0.08) 91.95%, rgba(255, 255, 255, 0.08) 92.02%, transparent 92.07%),
+    radial-gradient(circle at top, rgba(56, 152, 239, 0.14), transparent 28%),
+    linear-gradient(180deg, #04050a 0%, #060814 38%, #05060a 100%);
+  color: #eef4ff;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(80, 66, 246, 0.14), transparent 24%),
+    radial-gradient(circle at 80% 22%, rgba(19, 174, 242, 0.16), transparent 25%);
+  pointer-events: none;
+}
+
+.pageGlow {
+  position: absolute;
+  right: -8rem;
+  top: 7rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(18, 189, 255, 0.2) 0%, rgba(18, 189, 255, 0.08) 38%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 0.88fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 0 3.5rem;
+}
+
+.heroCopy,
+.sectionHeader,
+.ctaBody {
+  display: grid;
+  gap: 1rem;
+}
+
+.eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 10.2rem;
+  padding: 0 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  font-weight: 400;
+  background: linear-gradient(90deg, #5042f6 0%, #13aef2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 2.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(80, 66, 246, 0), rgba(19, 174, 242, 0.9));
+  transform: translateY(-50%);
+}
+
+.eyebrow::before {
+  left: 0;
+}
+
+.eyebrow::after {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.headline,
+.sectionTitle {
+  margin: 0;
+  --title-gradient: linear-gradient(90deg, #3898ef 0%, #ffffff 72%);
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.05em;
+}
+
+.headline {
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.titleLineWrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.titleLine {
+  display: block;
+  background: var(--title-gradient, linear-gradient(90deg, #3898ef 0%, #ffffff 72%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+  will-change: transform, opacity;
+}
+
+.supporting,
+.sectionText,
+.cardText,
+.timelineText,
+.valueText,
+.relatedText {
+  margin: 0;
+  color: #a3afd3;
+  line-height: 1.9;
+}
+
+.supporting {
+  max-width: 41rem;
+  font-size: 1.08rem;
+  line-height: 2;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.65rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.45rem;
+  padding: 0.35rem 1.45rem;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.primaryButton {
+  border: 1px solid rgba(161, 246, 255, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%),
+    linear-gradient(90deg, #6040ff 0%, #4b4cff 42%, #3e63ff 72%, #35b0ff 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(36, 49, 145, 0.42),
+    0 0 0 3px rgba(127, 244, 255, 0.1),
+    0 0 18px rgba(71, 150, 255, 0.25),
+    0 0 34px rgba(104, 237, 255, 0.2),
+    0 12px 26px rgba(20, 72, 179, 0.18);
+}
+
+.primaryButton::before {
+  content: "";
+  position: absolute;
+  inset: -8px -10px -10px;
+  z-index: -1;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 50%, rgba(136, 244, 255, 0.38) 0%, rgba(136, 244, 255, 0.14) 46%, transparent 78%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.secondaryButton {
+  border: 1px solid rgba(120, 150, 255, 0.16);
+  background: rgba(8, 13, 30, 0.7);
+  color: #dbe8ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.relatedCard:hover {
+  transform: translateY(-2px);
+}
+
+.heroVisualWrap {
+  position: relative;
+  padding: 1.25rem 0.5rem 0.75rem;
+}
+
+.heroVisualAura {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 31rem;
+  height: 31rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(27, 219, 255, 0.16) 0%, rgba(27, 219, 255, 0.08) 28%, transparent 65%);
+  filter: blur(30px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.visualCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(120, 150, 255, 0.16);
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(9, 12, 28, 0.86) 0%, rgba(6, 9, 22, 0.98) 100%),
+    #060914;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.32);
+  will-change: transform, opacity;
+}
+
+.visualCard::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.visualCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 24%),
+    radial-gradient(circle at top right, rgba(18, 189, 255, 0.12), transparent 32%);
+  pointer-events: none;
+}
+
+.heroVisualCard {
+  min-height: 34rem;
+}
+
+.showcaseLarge {
+  min-height: 31rem;
+}
+
+.showcaseSmall {
+  min-height: 14.5rem;
+}
+
+.showcaseWide {
+  min-height: 16rem;
+}
+
+.visualChrome {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 1rem 1rem 0;
+}
+
+.visualImageWrap {
+  position: absolute;
+  inset: 1rem;
+  border-radius: 22px;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.visualImage {
+  object-fit: cover;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.showcaseDot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(219, 232, 255, 0.65);
+}
+
+.visualCanvas {
+  position: absolute;
+  inset: 1rem;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(10, 16, 36, 0.92) 0%, rgba(6, 10, 22, 0.98) 100%);
+}
+
+.visualGrid,
+.visualGlowA,
+.visualGlowB {
+  position: absolute;
+  pointer-events: none;
+}
+
+.visualGrid {
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2));
+}
+
+.visualGlowA {
+  inset: auto auto 10% 8%;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(57, 176, 255, 0.28), transparent 68%);
+  filter: blur(22px);
+}
+
+.visualGlowB {
+  inset: 4% 7% auto auto;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(123, 90, 255, 0.22), transparent 72%);
+  filter: blur(26px);
+}
+
+.visualLabel {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.15rem;
+  z-index: 2;
+  color: rgba(219, 232, 255, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(5, 8, 20, 0.6);
+}
+
+.visualHero {}
+
+.visualMain {}
+
+.visualOnboarding {}
+
+.visualBackend {}
+
+.visualEcosystem {}
+
+.heroDeviceScene,
+.showcaseMainScene,
+.showcaseCompactScene,
+.showcaseBackendScene,
+.showcaseEcosystemScene {
+  position: absolute;
+  inset: 0;
+}
+
+.phoneShell,
+.phoneShellLarge,
+.miniPhoneShell,
+.tabletShell,
+.ecosystemDeviceLarge,
+.ecosystemDeviceMid,
+.ecosystemDeviceSmall,
+.connectorMiniPhone,
+.connectorMiniPanel {
+  position: absolute;
+  border: 1px solid rgba(140, 221, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)),
+    rgba(7, 11, 24, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.phoneShell,
+.phoneShellLarge,
+.miniPhoneShell,
+.connectorMiniPhone {
+  border-radius: 28px;
+}
+
+.tabletShell,
+.connectorMiniPanel,
+.ecosystemDeviceLarge,
+.ecosystemDeviceMid,
+.ecosystemDeviceSmall {
+  border-radius: 24px;
+}
+
+.phoneShell {
+  left: 28%;
+  top: 10%;
+  width: 34%;
+  height: 75%;
+  transform: rotate(-7deg);
+}
+
+.tabletShell {
+  right: 7%;
+  top: 20%;
+  width: 40%;
+  height: 54%;
+  transform: rotate(8deg);
+}
+
+.floatingCard {
+  position: absolute;
+  border: 1px solid rgba(127, 220, 255, 0.18);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(62, 159, 255, 0.14), rgba(62, 159, 255, 0.04)),
+    rgba(6, 10, 24, 0.78);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.floatingCardTop {
+  top: 14%;
+  left: 12%;
+  width: 24%;
+  height: 14%;
+}
+
+.floatingCardSide {
+  right: 12%;
+  bottom: 15%;
+  width: 18%;
+  height: 22%;
+}
+
+.deviceTopBar,
+.tabletHeader {
+  position: absolute;
+  left: 50%;
+  top: 0.9rem;
+  width: 34%;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: rgba(224, 235, 255, 0.18);
+  transform: translateX(-50%);
+}
+
+.deviceScreen {
+  position: absolute;
+  inset: 1.3rem 0.9rem 0.9rem;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(15, 24, 50, 0.96), rgba(8, 14, 30, 0.94));
+  overflow: hidden;
+}
+
+.screenPillRow {
+  display: flex;
+  gap: 0.45rem;
+  padding: 1rem 1rem 0;
+}
+
+.screenPill {
+  width: 3.2rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: rgba(219, 232, 255, 0.18);
+}
+
+.screenHeroBlock,
+.tabletChart,
+.screenWideCard,
+.sideTile,
+.showcaseSidePill,
+.connectorMiniHub {
+  background:
+    linear-gradient(135deg, rgba(72, 134, 255, 0.55), rgba(44, 215, 255, 0.18));
+}
+
+.screenHeroBlock {
+  margin: 1rem;
+  height: 24%;
+  border-radius: 18px;
+}
+
+.screenStatRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 0 1rem;
+}
+
+.screenStatCard {
+  height: 3.4rem;
+  border-radius: 16px;
+  background: rgba(219, 232, 255, 0.08);
+}
+
+.screenList {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.screenListItem {
+  height: 2.8rem;
+  border-radius: 14px;
+  background: rgba(219, 232, 255, 0.07);
+}
+
+.tabletHeader {
+  width: 22%;
+}
+
+.tabletChart {
+  position: absolute;
+  inset: 1.8rem 1.2rem auto;
+  height: 34%;
+  border-radius: 18px;
+}
+
+.tabletGrid {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.tabletTile {
+  height: 4.2rem;
+  border-radius: 16px;
+  background: rgba(219, 232, 255, 0.08);
+}
+
+.phoneShellLarge {
+  left: 6%;
+  top: 8%;
+  width: 40%;
+  height: 78%;
+}
+
+.showcaseSidePill {
+  position: absolute;
+  right: 9%;
+  top: 18%;
+  width: 36%;
+  height: 54%;
+  border: 1px solid rgba(127, 220, 255, 0.18);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.screenWideCard {
+  margin: 0.8rem 1rem 0;
+  height: 4.8rem;
+  border-radius: 18px;
+}
+
+.miniPhoneShell {
+  left: 10%;
+  top: 10%;
+  width: 38%;
+  height: 74%;
+}
+
+.progressRow {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.progressDot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  background: rgba(219, 232, 255, 0.32);
+}
+
+.sideStack {
+  position: absolute;
+  right: 12%;
+  top: 20%;
+  display: grid;
+  gap: 0.8rem;
+  width: 31%;
+}
+
+.sideTile {
+  height: 3.8rem;
+  border: 1px solid rgba(127, 220, 255, 0.18);
+  border-radius: 18px;
+}
+
+.connectorMiniPhone {
+  left: 8%;
+  top: 22%;
+  width: 22%;
+  height: 56%;
+}
+
+.connectorMiniPanel {
+  right: 8%;
+  top: 18%;
+  width: 34%;
+  height: 60%;
+}
+
+.connectorMiniLine,
+.connectorMiniLineRight,
+.ecosystemBridge,
+.ecosystemBridgeVertical {
+  position: absolute;
+  background: linear-gradient(90deg, rgba(123, 216, 255, 0), rgba(123, 216, 255, 0.74), rgba(123, 216, 255, 0));
+  box-shadow: 0 0 18px rgba(30, 215, 255, 0.18);
+}
+
+.connectorMiniLine {
+  left: 30%;
+  top: 50%;
+  width: 18%;
+  height: 1px;
+}
+
+.connectorMiniHub {
+  position: absolute;
+  left: 46%;
+  top: 42%;
+  width: 12%;
+  height: 16%;
+  border-radius: 18px;
+  border: 1px solid rgba(127, 220, 255, 0.18);
+}
+
+.connectorMiniLineRight {
+  left: 58%;
+  top: 50%;
+  width: 20%;
+  height: 1px;
+}
+
+.ecosystemDeviceLarge {
+  left: 6%;
+  top: 12%;
+  width: 28%;
+  height: 58%;
+}
+
+.ecosystemDeviceMid {
+  left: 40%;
+  top: 24%;
+  width: 24%;
+  height: 42%;
+}
+
+.ecosystemDeviceSmall {
+  right: 7%;
+  top: 18%;
+  width: 22%;
+  height: 32%;
+}
+
+.ecosystemBridge {
+  left: 30%;
+  top: 42%;
+  width: 42%;
+  height: 1px;
+}
+
+.ecosystemBridgeVertical {
+  left: 52%;
+  top: 42%;
+  width: 1px;
+  height: 24%;
+  background: linear-gradient(180deg, rgba(123, 216, 255, 0), rgba(123, 216, 255, 0.74), rgba(123, 216, 255, 0));
+}
+
+.trustStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.6rem;
+  border: 1px solid rgba(120, 150, 255, 0.12);
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(120, 150, 255, 0.08);
+}
+
+.trustItem {
+  padding: 1rem 1.1rem;
+  background: rgba(7, 10, 24, 0.84);
+  color: #dbe8ff;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.section {
+  padding-top: 5rem;
+}
+
+.sectionHeader {
+  max-width: 52rem;
+  margin-bottom: 2rem;
+}
+
+.sectionVisualWrap,
+.comparisonVisualWrap {
+  margin-top: 1.5rem;
+}
+
+.sectionVisualCard {
+  min-height: 22rem;
+}
+
+.comparisonVisualCard {
+  min-height: 24rem;
+}
+
+.sectionLabel {
+  color: #7bd8ff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 0.98;
+  font-weight: 600;
+}
+
+.buildGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.card,
+.valueCard,
+.timelineStep,
+.comparisonPanel,
+.ctaSection,
+.relatedCard,
+.connectorMap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(120, 150, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(9, 12, 28, 0.86) 0%, rgba(6, 9, 22, 0.96) 100%),
+    #060914;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 25px 60px rgba(0, 0, 0, 0.24);
+}
+
+.card {
+  padding: 1.7rem 1.5rem 1.65rem;
+  border-radius: 30px;
+  will-change: transform, opacity;
+}
+
+.card::before,
+.relatedCard::before,
+.ctaSection::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 34%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(80, 66, 246, 0.8), rgba(19, 174, 242, 0));
+}
+
+.cardIndex {
+  display: inline-flex;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1.15rem;
+  border: 1px solid rgba(117, 220, 255, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(19, 174, 242, 0.1), rgba(19, 174, 242, 0.04));
+  box-shadow: 0 0 30px rgba(53, 176, 255, 0.08);
+}
+
+.cardIndex::after {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: auto;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1ed7ff 0%, #2f63ff 100%);
+  box-shadow: 0 0 16px rgba(30, 215, 255, 0.5);
+}
+
+.cardTitle,
+.timelineTitle,
+.valueTitle,
+.relatedTitle,
+.comparisonTitle {
+  margin: 0;
+  color: #f5f8ff;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cardTitle {
+  font-size: 1.65rem;
+  line-height: 1.12;
+}
+
+.cardText {
+  margin-top: 0.85rem;
+}
+
+.comparisonShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.comparisonColumn {
+  min-width: 0;
+}
+
+.comparisonPanel {
+  min-height: 100%;
+  padding: 1.6rem;
+  border-radius: 32px;
+}
+
+.comparisonPanelMuted {
+  background:
+    linear-gradient(180deg, rgba(9, 12, 28, 0.78) 0%, rgba(6, 9, 22, 0.88) 100%),
+    #060914;
+  border-color: rgba(120, 150, 255, 0.1);
+}
+
+.comparisonPanelActive {
+  background:
+    radial-gradient(circle at top right, rgba(27, 219, 255, 0.12), transparent 42%),
+    linear-gradient(180deg, rgba(9, 12, 28, 0.9) 0%, rgba(6, 9, 22, 0.98) 100%),
+    #060914;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(123, 216, 255, 0.08),
+    0 30px 80px rgba(3, 15, 48, 0.38);
+}
+
+.comparisonTitle {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.comparisonList {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.comparisonItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  will-change: transform, opacity;
+}
+
+.comparisonItemMuted {
+  border: 1px solid rgba(120, 150, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(219, 232, 255, 0.6);
+}
+
+.comparisonItemActive {
+  border: 1px solid rgba(123, 216, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(23, 173, 242, 0.12), rgba(23, 173, 242, 0.04)),
+    rgba(255, 255, 255, 0.03);
+  color: #eaf5ff;
+  box-shadow: 0 0 22px rgba(53, 176, 255, 0.08);
+}
+
+.comparisonBullet,
+.comparisonBulletActive,
+.connectorNodeDot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+}
+
+.comparisonBullet {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.comparisonBulletActive,
+.connectorNodeDot {
+  background: linear-gradient(180deg, #1ed7ff 0%, #2f63ff 100%);
+  box-shadow: 0 0 16px rgba(30, 215, 255, 0.55);
+}
+
+.connectorColumn {
+  position: relative;
+  min-height: 30rem;
+}
+
+.connectorMap {
+  height: 100%;
+  min-height: 30rem;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at center, rgba(27, 219, 255, 0.08), transparent 52%),
+    linear-gradient(180deg, rgba(9, 12, 28, 0.9), rgba(6, 9, 22, 0.98));
+}
+
+.connectorRoute {
+  position: absolute;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.connectorRouteUsers {
+  left: 26%;
+  top: 16%;
+  width: 46%;
+}
+
+.connectorRouteTop {
+  left: 26%;
+  top: 32%;
+  width: 46%;
+}
+
+.connectorRouteMiddle {
+  left: 26%;
+  top: 50%;
+  width: 46%;
+}
+
+.connectorRouteLower {
+  left: 26%;
+  top: 68%;
+  width: 46%;
+}
+
+.connectorRouteBottom {
+  left: 26%;
+  top: 84%;
+  width: 46%;
+}
+
+.connectorNode {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid rgba(123, 216, 255, 0.14);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(23, 173, 242, 0.1), rgba(23, 173, 242, 0.04)),
+    rgba(6, 10, 24, 0.82);
+  color: #dbe8ff;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.connectorNodeLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.connectorNodeUsers {
+  left: 12%;
+  top: 10%;
+}
+
+.connectorNodeApp {
+  left: 12%;
+  top: 26%;
+}
+
+.connectorNodeApi {
+  right: 12%;
+  top: 26%;
+}
+
+.connectorNodeDashboard {
+  right: 12%;
+  top: 44%;
+}
+
+.connectorNodeBackend {
+  right: 12%;
+  top: 62%;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 1.9rem;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(80, 66, 246, 0.18), rgba(19, 174, 242, 0.42), rgba(80, 66, 246, 0.08));
+}
+
+.timelineStep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.2rem 1.2rem 1.2rem 1.1rem;
+  border-radius: 26px;
+  will-change: transform, opacity;
+}
+
+.timelineIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1ed7ff 0%, #2f63ff 100%);
+  box-shadow: 0 0 14px rgba(30, 215, 255, 0.5);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.timelineBody {
+  min-width: 0;
+}
+
+.timelineTitle {
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.timelineText {
+  margin-top: 0.4rem;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.capabilitiesGrid,
+.stackGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.capabilitiesLayout,
+.ctaLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.capabilitiesVisualCard,
+.ctaVisualCard {
+  min-height: 28rem;
+}
+
+.capability,
+.stackPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.95rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  color: #dbe8ff;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.capability {
+  border: 1px solid rgba(120, 150, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+    rgba(7, 10, 24, 0.84);
+  will-change: transform, opacity;
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.showcaseStack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.showcaseWideWrap {
+  grid-column: 1 / -1;
+}
+
+.stackPill {
+  border: 1px solid rgba(117, 220, 255, 0.18);
+  background: rgba(19, 174, 242, 0.08);
+  will-change: transform, opacity;
+}
+
+.valueStage {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgba(120, 150, 255, 0.12);
+  border-radius: 34px;
+  background:
+    linear-gradient(180deg, rgba(5, 9, 22, 0.82) 0%, rgba(5, 7, 18, 0.9) 100%),
+    url("/apps-value-visual.png");
+  background-position: center, center;
+  background-size: cover, cover;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 25px 60px rgba(0, 0, 0, 0.24);
+}
+
+.valueStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(31, 215, 255, 0.12), transparent 24%),
+    linear-gradient(90deg, rgba(4, 6, 14, 0.16), rgba(4, 6, 14, 0.56) 30%, rgba(4, 6, 14, 0.76) 100%);
+  pointer-events: none;
+}
+
+.valueGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.valueCard {
+  padding: 1.2rem 1rem 1.3rem;
+  border-radius: 28px;
+  will-change: transform, opacity;
+}
+
+.valueTitle {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.valueText {
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.ctaSection {
+  padding: 2.4rem 2rem;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at center, rgba(27, 219, 255, 0.12) 0%, rgba(27, 219, 255, 0.04) 24%, transparent 66%),
+    linear-gradient(180deg, rgba(9, 12, 28, 0.9) 0%, rgba(5, 7, 18, 0.98) 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+}
+
+.ctaSection::before {
+  inset: 0 auto auto 50%;
+  width: 18rem;
+  height: 18rem;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(27, 219, 255, 0.14), transparent 70%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.ctaBody {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.relatedCard {
+  display: block;
+  height: 100%;
+  padding: 1.55rem 1.4rem 1.5rem;
+  border-radius: 30px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease;
+  will-change: transform, opacity;
+}
+
+.relatedCard:hover {
+  border-color: rgba(117, 220, 255, 0.22);
+}
+
+.relatedTitle {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.relatedText {
+  margin-top: 0.8rem;
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .comparisonShell,
+  .showcaseGrid,
+  .capabilitiesLayout,
+  .ctaLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .buildGrid,
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valueGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .connectorColumn {
+    min-height: 18rem;
+  }
+
+  .connectorMap {
+    min-height: 18rem;
+  }
+
+  .showcaseWideWrap {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 1.2rem 1rem 4rem;
+  }
+
+  .hero {
+    padding-top: 2.2rem;
+    gap: 1.5rem;
+  }
+
+  .headline {
+    max-width: none;
+  }
+
+  .supporting {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .heroVisualCard {
+    min-height: 24rem;
+  }
+
+  .buildGrid,
+  .valueGrid,
+  .relatedGrid,
+  .trustStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-top: 3.8rem;
+  }
+
+  .sectionTitle {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .comparisonPanel,
+  .ctaSection {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .comparisonItem {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .connectorColumn {
+    display: none;
+  }
+
+  .capabilitiesGrid,
+  .stackGrid {
+    gap: 0.7rem;
+  }
+
+  .showcaseLarge {
+    min-height: 22rem;
+  }
+
+  .showcaseSmall,
+  .showcaseWide {
+    min-height: 13rem;
+  }
+
+  .valueStage {
+    padding: 1.1rem;
+  }
+
+  .sectionVisualCard,
+  .comparisonVisualCard,
+  .capabilitiesVisualCard,
+  .ctaVisualCard {
+    min-height: 16rem;
+  }
+
+  .phoneShell {
+    left: 16%;
+    top: 16%;
+    width: 42%;
+    height: 68%;
+  }
+
+  .tabletShell {
+    right: 5%;
+    top: 24%;
+    width: 42%;
+    height: 42%;
+  }
+}

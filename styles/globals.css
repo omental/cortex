@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 217 91% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  @media print {
+    body {
+      background: #fff !important;
+    }
+
+    .admin-sidebar-shell,
+    .admin-topbar-shell,
+    .admin-print-hidden {
+      display: none !important;
+    }
+
+    .admin-shell,
+    .admin-main-shell {
+      background: #fff !important;
+    }
+
+    .admin-main-shell {
+      padding: 0 !important;
+    }
+
+    .invoice-print-surface {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .invoice-print-surface section,
+    .invoice-print-surface div[class*="shadow"] {
+      box-shadow: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .tuntubuntu-editor {
+    @apply text-[16px] leading-8 text-slate-700;
+  }
+
+  .tuntubuntu-editor > :first-child {
+    @apply mt-0;
+  }
+
+  .tuntubuntu-editor p.is-editor-empty:first-child::before {
+    @apply text-slate-400;
+  }
+
+  .tuntubuntu-editor h1 {
+    @apply mt-10 text-4xl font-semibold tracking-tight text-slate-950;
+  }
+
+  .tuntubuntu-editor h2 {
+    @apply mt-10 text-3xl font-semibold tracking-tight text-slate-950;
+  }
+
+  .tuntubuntu-editor h3 {
+    @apply mt-8 text-2xl font-semibold tracking-tight text-slate-950;
+  }
+
+  .tuntubuntu-editor p,
+  .tuntubuntu-editor ul,
+  .tuntubuntu-editor ol,
+  .tuntubuntu-editor blockquote,
+  .tuntubuntu-editor pre {
+    @apply my-5;
+  }
+
+  .tuntubuntu-editor ul {
+    @apply list-disc pl-7;
+  }
+
+  .tuntubuntu-editor ol {
+    @apply list-decimal pl-7;
+  }
+
+  .tuntubuntu-editor li p {
+    @apply my-1;
+  }
+
+  .tuntubuntu-editor blockquote {
+    @apply rounded-r-2xl border-l-4 border-slate-300 bg-slate-50/80 py-2 pl-4 italic text-slate-600;
+  }
+
+  .tuntubuntu-editor pre {
+    @apply overflow-x-auto rounded-2xl bg-slate-950 px-4 py-4 font-mono text-sm text-slate-100;
+  }
+
+  .tuntubuntu-editor code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800;
+  }
+
+  .tuntubuntu-editor pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .tuntubuntu-editor hr {
+    @apply my-8 border-slate-200;
+  }
+
+  .tuntubuntu-editor .tuntubuntu-editor-image,
+  .tuntubuntu-editor img {
+    @apply my-8 block max-w-full rounded-[24px] border border-slate-200 bg-slate-50 object-cover shadow-sm;
+  }
+
+  .tuntubuntu-editor .ProseMirror-selectednode,
+  .toggle-block.ProseMirror-selectednode {
+    @apply ring-2 ring-slate-200;
+  }
+
+  .tuntubuntu-editor ul[data-type="taskList"],
+  .tuntubuntu-task-list {
+    @apply list-none pl-0;
+  }
+
+  .tuntubuntu-editor li[data-type="taskItem"],
+  .tuntubuntu-task-item {
+    @apply my-3 flex items-start gap-3;
+  }
+
+  .tuntubuntu-editor li[data-type="taskItem"] > label,
+  .tuntubuntu-task-item > label {
+    @apply mt-1 flex-none;
+  }
+
+  .tuntubuntu-editor li[data-type="taskItem"] > div,
+  .tuntubuntu-task-item > div {
+    @apply min-w-0 flex-1;
+  }
+
+  .tuntubuntu-editor li[data-type="taskItem"] input[type="checkbox"],
+  .tuntubuntu-task-item input[type="checkbox"] {
+    @apply h-4 w-4 rounded border-slate-300 text-slate-950;
+  }
+
+  .toggle-block .tuntubuntu-editor {
+    @apply text-[15px] leading-7;
+  }
+
+  .tuntubuntu-public-content {
+    @apply text-[18px] leading-9 text-slate-700;
+  }
+
+  .tuntubuntu-public-content > :first-child {
+    @apply mt-0;
+  }
+
+  .tuntubuntu-public-content h1 {
+    @apply mt-14 text-4xl sm:text-5xl;
+  }
+
+  .tuntubuntu-public-content h2 {
+    @apply mt-12 text-3xl sm:text-4xl;
+  }
+
+  .tuntubuntu-public-content h3 {
+    @apply mt-10 text-2xl sm:text-3xl;
+  }
+
+  .tuntubuntu-public-content p,
+  .tuntubuntu-public-content ul,
+  .tuntubuntu-public-content ol,
+  .tuntubuntu-public-content blockquote,
+  .tuntubuntu-public-content pre,
+  .tuntubuntu-public-content figure,
+  .tuntubuntu-public-content details {
+    @apply my-6;
+  }
+
+  .tuntubuntu-public-content blockquote {
+    @apply rounded-[24px] border-l-4 border-slate-300 bg-slate-50 px-6 py-4 not-italic text-slate-700;
+  }
+
+  .tuntubuntu-public-content pre {
+    @apply rounded-[28px] px-6 py-5 text-[15px];
+  }
+
+  .tuntubuntu-public-content hr {
+    @apply my-10;
+  }
+
+  .tuntubuntu-public-toggle {
+    @apply rounded-[24px] border border-slate-200 bg-slate-50 px-5 py-4;
+  }
+
+  .tuntubuntu-public-toggle > summary {
+    @apply cursor-pointer list-none text-base font-semibold text-slate-950;
+  }
+
+  .tuntubuntu-public-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+}

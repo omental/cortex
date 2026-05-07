@@ -1,0 +1,272 @@
+.section {
+  position: relative;
+  min-height: 220vh;
+  padding: 0 20px;
+  overflow: clip;
+  background: #020514;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.shell {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin: 0 auto;
+  max-width: 1360px;
+  padding: 40px 24px 0;
+  overflow: hidden;
+}
+
+.header {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.eyebrowWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.aiBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 22px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5042f6 0%, #13aef2 100%);
+  box-shadow: 0 0 20px rgba(80, 66, 246, 0.4);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.badgeLine {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(72, 130, 255, 0) 0%,
+    rgba(72, 130, 255, 0.65) 50%,
+    rgba(72, 130, 255, 0) 100%
+  );
+}
+
+.eyebrow {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #5042f6 0%, #13aef2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.title {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 61px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #3898ef 0%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 180px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 1000px;
+  height: 1000px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(50, 140, 255, 0.28) 0%,
+    rgba(30, 80, 200, 0.18) 35%,
+    rgba(10, 30, 120, 0.08) 55%,
+    transparent 75%
+  );
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.circuitLayer {
+  position: absolute;
+  left: 50%;
+  top: 378px;
+  width: 1440px;
+  height: 1000px;
+  transform: translate(-50%, -50%);
+  background: url("/ai-circuit-glow.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 2;
+  animation: circuitPulse 6s ease-in-out infinite;
+}
+
+.cortexCardAnchor {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  width: 290px;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.aiCardAnchor {
+  position: absolute;
+  left: 50%;
+  top: 300px;
+  width: 290px;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.cortexCard {
+  position: relative;
+  width: 100%;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+
+.cortexCard::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 180px;
+  height: 110px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(42, 241, 255, 0.55) 0%,
+    rgba(42, 241, 255, 0.2) 42%,
+    rgba(42, 241, 255, 0) 75%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.aiCard {
+  position: relative;
+  width: 100%;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes circuitPulse {
+  0% {
+    opacity: 0.58;
+  }
+
+  50% {
+    opacity: 0.82;
+  }
+
+  100% {
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 991px) {
+  .section {
+    min-height: 200vh;
+    padding: 0 16px;
+  }
+
+  .shell {
+    padding: 34px 16px 0;
+  }
+
+  .stage {
+    height: calc(100vh - 170px);
+  }
+
+  .cortexCardAnchor,
+  .aiCardAnchor {
+    width: 240px;
+  }
+
+  .cortexCardAnchor {
+    top: 90px;
+  }
+
+  .aiCardAnchor {
+    top: 310px;
+  }
+
+  .circuitLayer {
+    top: 392px;
+    width: 1100px;
+    height: 760px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    margin-bottom: 24px;
+  }
+
+  .eyebrowWrap {
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .stage {
+    height: calc(100vh - 150px);
+  }
+
+  .cortexCardAnchor,
+  .aiCardAnchor {
+    width: 210px;
+  }
+
+  .cortexCardAnchor {
+    top: 100px;
+  }
+
+  .aiCardAnchor {
+    top: 290px;
+  }
+
+  .circuitLayer {
+    top: 360px;
+    width: 900px;
+    height: 620px;
+    opacity: 0.55;
+  }
+}

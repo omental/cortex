@@ -1,0 +1,191 @@
+.stackSection {
+  position: relative;
+  min-height: 235vh;
+}
+
+.stackSticky {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2.2rem;
+}
+
+.stackFrame {
+  position: relative;
+  width: min(100%, 1320px);
+  height: 90vh;
+}
+
+.projectCard {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform-origin: center top;
+}
+
+.projectCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.tone0 {
+  background: #34393d;
+  color: #aef9c2;
+}
+
+.tone1 {
+  background: #f2efef;
+  color: #2f2cff;
+}
+
+.tone2 {
+  background: #ff6a00;
+  color: #080808;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 1.7rem 0.9rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 1rem;
+  line-height: 1.2;
+  opacity: 0.95;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1rem 1.7rem 1.2rem;
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: clamp(3.4rem, 6vw, 5.2rem);
+  line-height: 0.94;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+}
+
+.arrowWrap {
+  flex: 0 0 auto;
+  width: 4rem;
+  height: 4rem;
+  transform: rotate(-45deg);
+  transition: transform 0.42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.arrowIcon {
+  width: 100%;
+  height: 100%;
+}
+
+.projectCard:hover .arrowWrap,
+.projectCard:focus-visible .arrowWrap {
+  transform: rotate(0deg);
+}
+
+.mediaWrap {
+  position: absolute;
+  left: 1.45rem;
+  right: 1.45rem;
+  bottom: 1.45rem;
+  top: 9.45rem;
+  overflow: hidden;
+}
+
+.mediaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaFallback {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 65% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 24%),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.14) 0%, transparent 34%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+@media (max-width: 960px) {
+  .stackSection {
+    min-height: 210vh;
+  }
+
+  .stackFrame {
+    height: 84vh;
+  }
+
+  .projectTitle {
+    font-size: clamp(2.8rem, 7vw, 4.2rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .stackSection {
+    min-height: auto;
+  }
+
+  .stackSticky {
+    height: auto;
+    display: block;
+    padding-top: 1.5rem;
+  }
+
+  .stackFrame {
+    height: auto;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .projectCard {
+    position: relative;
+    inset: auto;
+    min-height: 26rem;
+  }
+
+  .topRow {
+    padding: 1rem 1rem 0.75rem;
+    font-size: 0.86rem;
+  }
+
+  .titleRow {
+    padding: 0.7rem 1rem 0.9rem;
+  }
+
+  .projectTitle {
+    font-size: clamp(2.2rem, 11vw, 3.3rem);
+  }
+
+  .arrowWrap {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .mediaWrap {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    top: auto;
+    margin: 0 1rem 1rem;
+    aspect-ratio: 4 / 5;
+  }
+}
